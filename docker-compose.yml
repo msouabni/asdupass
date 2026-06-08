@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: ./backend
+    container_name: asdupass-backend
+    environment:
+      - DATABASE_URL=sqlite:////data/asdupass.db
+      - PARENT_PASSWORD=${PARENT_PASSWORD:-change-me}
+      - STUDENT_PASSWORD=${STUDENT_PASSWORD:-change-me}
+      - CORS_ORIGINS=["http://localhost:5173","http://localhost:8080"]
+    volumes:
+      - asdupass_data:/data
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: asdupass-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  asdupass_data:
